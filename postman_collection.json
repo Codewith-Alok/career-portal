@@ -1,0 +1,40 @@
+{
+  "info": {
+    "_postman_id": "smart-career-portal",
+    "name": "Smart Career Portal API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": {"mode":"raw","raw":"{ \"email\": \"user@example.com\", \"password\": \"pass123\", \"full_name\": \"Demo User\" }"},
+        "url": {"raw":"{{baseUrl}}/api/auth/register","host":["{{baseUrl}}"],"path":["api","auth","register"]}
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": {"mode":"raw","raw":"{ \"email\": \"user@example.com\", \"password\": \"pass123\" }"},
+        "url": {"raw":"{{baseUrl}}/api/auth/login","host":["{{baseUrl}}"],"path":["api","auth","login"]}
+      }
+    },
+    {
+      "name": "Get Profile",
+      "request": {"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":{"raw":"{{baseUrl}}/api/users/me","host":["{{baseUrl}}"],"path":["api","users","me"]}}
+    },
+    {
+      "name": "Upload Resume",
+      "request": {"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"body":{"mode":"formdata","formdata":[{"key":"file","type":"file"}]},"url":{"raw":"{{baseUrl}}/api/resume/upload","host":["{{baseUrl}}"],"path":["api","resume","upload"]}}
+    },
+    {
+      "name": "List Jobs",
+      "request": {"method":"GET","url":{"raw":"{{baseUrl}}/api/jobs/list","host":["{{baseUrl}}"],"path":["api","jobs","list"]}}
+    }
+  ],
+  "variable": [{"key":"baseUrl","value":"http://localhost:5000"},{"key":"token","value":""}]
+}
